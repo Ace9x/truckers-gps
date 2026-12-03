@@ -1,0 +1,21 @@
+name: Gov Contracts live bids (daily, SAM.gov)
+on:
+  schedule: [{ cron: '15 11 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: gov-bids, cancel-in-progress: false }
+jobs:
+  bids:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Fetch open bids (skips cleanly until the SAM_API_KEY secret exists)
+        env: { SAM_API_KEY: '${{ secrets.SAM_API_KEY }}' }
+        run: node scripts/build-gov-bids.mjs
+      - name: Commit if changed (the 30-minute Pages run picks it up)
+        run: |
+          git diff --quiet data/gov-bids.json && exit 0
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/gov-bids.json && git commit -m 'Gov Contracts: refresh live bids' && git push

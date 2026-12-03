@@ -557,3 +557,21 @@ html body .truck-marker.model-on svg{visibility:hidden}
 #langFirst .lf-card{pointer-events:auto;position:relative;margin-bottom:12px}
 #tourDim{display:none!important}
 .maplibregl-popup-close-button{width:44px;height:44px;font-size:22px;line-height:44px}
+#govPanel .govFilters{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
+@media (min-width:600px){#govPanel .govFilters{grid-template-columns:1fr 1fr 1fr}}
+#govPanel .govList{list-style:none;padding:0;margin:6px 0 10px;display:flex;flex-direction:column;gap:8px}
+#govPanel .govList li{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;background:#ffffff0d;border:1px solid var(--line,#2a3340)}
+#govPanel .govList a{overflow-wrap:anywhere}
+#govPanel .govTag{display:inline-block;width:max-content;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800}
+#govPanel .govTag.hi{background:#22c55e;color:#06210f}#govPanel .govTag.mid{background:#facc15;color:#2a2300}#govPanel .govTag.lo{background:#64748b;color:#fff}
+#govPanel .govAmt{font-weight:800;color:#22c55e}
+#govPanel .govNote{padding:10px 12px;border-radius:12px;background:#38bdf81a;border:1px solid #38bdf855}
+#govPanel a.govBtn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:48px;margin:6px 0 4px}
+#govPanel .govChecks{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:10px}
+#govPanel .govChecks .chk{align-items:flex-start}#govPanel .govChecks .chk>span{display:flex;flex-direction:column;gap:2px}
+#govPanel .govChecks input{flex:none;margin-top:2px}
+html[data-theme=light] #govPanel .govList li{background:#f4f6f8}
+#govPanel a.govBtn{background:#22c55e;color:#04160a;font-weight:800;border-radius:14px;padding:10px 14px}
+#govPanel a:not(.govBtn){color:#7dd3fc}
+html[data-theme=light] #govPanel a:not(.govBtn){color:#0b5cad}
+#govPanel .govFitList a.small{display:inline-flex;align-items:center;min-height:44px;width:max-content;font-weight:700}

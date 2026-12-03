@@ -112,6 +112,9 @@ for (const P of PROFILES) {
   const deals = await p.textContent('#dealsPanel');
   ok(/Deals coming soon/.test(deals) && /We may earn a commission/.test(deals) && await p.$('#listBiz'), 'Driver Deals shows the empty state, the disclosure, and List your business');
   await shot('16-deals'); await audit('Driver Deals'); await close();
+  await openPanel('mePanel'); await ev(() => document.querySelector('#openGov')?.click()); await p.waitForTimeout(2500);
+  { const gov = await ev(() => document.querySelector('#govPanel')?.innerText || ''); ok(/Gov Contracts/.test(gov) && /SAM\.gov/.test(gov) && /Can I bid\? Checklist/i.test(gov) && !/subscribe|\$\d+\s*\/\s*mo/i.test(gov), 'Gov Contracts opens from Me with SAM.gov links and the checklist, free for drivers'); }
+  await shot('17-gov'); await audit('Gov Contracts'); await close();
   await openPanel('mePanel'); await ev(() => { document.querySelector('#bugBox').open = true; }); await p.fill('#bugDesc', ''); await tap('#bugSend'); ok(/at least 5/.test(await p.textContent('#bugMsg')), 'Report a Bug: empty text is refused with a clear message');
   await ev(() => { document.querySelector('#wnBox') && (document.querySelector('#wnBox').open = true); }); await p.waitForTimeout(300); ok(await ev(() => (document.querySelector('#wnList')?.children.length || 0) > 0), "What's New lists entries");
   { const g = await p.$('#areaOptChk'); if (g) { const v0 = await g.isChecked(); await g.click(); await p.reload(); await p.waitForTimeout(3500); await openPanel('mePanel'); const g2 = await p.$('#areaOptChk'); ok(g2 && (await g2.isChecked()) !== v0, 'Help RigRoute grow toggle persists after reload'); await g2.click(); } else ok(false, 'Help RigRoute grow toggle found'); }
