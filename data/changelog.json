@@ -1,5 +1,12 @@
 [
  {
+  "version": "3.35.1",
+  "date": "2026-12-03",
+  "items": [
+   "Gov Contracts reads in Spanish. Company names, agencies and state codes stay as the government lists them."
+  ]
+ },
+ {
   "version": "3.35.0",
   "date": "2026-12-03",
   "items": [

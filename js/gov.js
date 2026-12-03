@@ -40,7 +40,7 @@ function renderLive(data, f) {
     return;
   }
   const when = data.fetched ? `<p class="small muted">Updated ${esc(new Date(data.fetched).toLocaleDateString())} from SAM.gov.</p>` : '';
-  box.innerHTML = (rows.length ? `<ol class="govList">${rows.map(r => `<li>${ext(r.url, esc(r.title))}<span class="small muted">${esc(r.agency || '')}${r.state ? ' · ' + esc(r.state) : ''}${r.setAsideLabel ? ' · ' + esc(r.setAsideLabel) : ''}${r.due ? ' · due ' + esc(new Date(r.due).toLocaleDateString()) : ''}</span></li>`).join('')}</ol>`
+  box.innerHTML = (rows.length ? `<ol class="govList" translate="no">${rows.map(r => `<li>${ext(r.url, esc(r.title))}<span class="small muted">${esc(r.agency || '')}${r.state ? ' · ' + esc(r.state) : ''}${r.setAsideLabel ? ' · ' + esc(r.setAsideLabel) : ''}${r.due ? ' · due ' + esc(new Date(r.due).toLocaleDateString()) : ''}</span></li>`).join('')}</ol>`
     : '<p class="govNote">No open bids match these filters right now.</p>') + when + link;
 }
 
@@ -56,7 +56,7 @@ function renderWinners(rows, failed) {
   const box = $('#govWin'); if (!box) return;
   if (failed) { box.innerHTML = '<p class="govNote">Could not reach USAspending.gov. The SAM.gov links above still work.</p>'; return; }
   if (!rows.length) { box.innerHTML = '<p class="govNote">No contracts like this in the last 12 months. Try All states or Any set-aside.</p>'; return; }
-  box.innerHTML = `<ol class="govList">${rows.map(r => { const u = awardUrl(r.generated_internal_id); const name = esc(r['Recipient Name'] || 'Unknown');
+  box.innerHTML = `<ol class="govList" translate="no">${rows.map(r => { const u = awardUrl(r.generated_internal_id); const name = esc(r['Recipient Name'] || 'Unknown');
     return `<li><b>${u ? ext(u, name) : name}</b> <span class="govAmt">${money(r['Award Amount'])}</span><span class="small muted">${esc(r['Awarding Agency'] || '')}${r['Place of Performance State Code'] ? ' · ' + esc(r['Place of Performance State Code']) : ''}${r.NAICS?.code ? ' · NAICS ' + esc(r.NAICS.code) : ''}</span>${r.Description ? `<span class="small">${esc(String(r.Description).slice(0, 110).toLowerCase())}</span>` : ''}</li>`; }).join('')}</ol>`;
 }
 
@@ -97,7 +97,7 @@ function mount() {
     <p class="small">Federal freight, trucking and courier work. Free for drivers. Bids come from SAM.gov and past winners from USAspending.gov.</p>
     <div class="govFilters">
       <label>Work type<select id="govNaics"><option value="">All trucking and courier</option>${NAICS.map(n => `<option value="${n.code}">${esc(n.short)} (${n.code})</option>`).join('')}</select></label>
-      <label>State<select id="govState"><option value="">All states</option>${STATES.map(s => `<option>${s}</option>`).join('')}</select></label>
+      <label>State<select id="govState"><option value="">All states</option>${STATES.map(s => `<option translate="no">${s}</option>`).join('')}</select></label>
       <label>Set-aside<select id="govSet">${SET_ASIDES.map(s => `<option value="${s.id}">${esc(s.label)}</option>`).join('')}</select></label>
     </div>
     <h3>Open bids</h3><div id="govLive"></div>
