@@ -1,4 +1,4 @@
-// Live shared hazard reports: one-tap UI, Waze-style pins/callouts, approaching alerts,
+// Live shared hazard reports: one-tap UI, map pins and callouts, approaching alerts,
 // shared in real time over free public Nostr relays (geohash-tagged), MQTT public broker fallback.
 import { finalizeEvent, generateSecretKey } from './vendor/nostr.js'; import { head as mpHead, SRC as MP_SRC, tapToOpen } from './mappop.js'; import { t as T_ } from './i18n.js';
 import { HZ, HZ_ORDER, alive, opacity, ingest, applyVote, RateLimiter, geohash, ghNeighbors, AREA_P, ahead, alertText, dist, tooFar, held, MAX_REPORT_M, FLAG_REASONS } from './hazlogic.js';

@@ -110,7 +110,7 @@ for (const P of PROFILES) {
   await shot('15-dispatch'); await audit('Get dispatched'); await close();
   await openPanel('mePanel'); await ev(() => document.querySelector('#openDeals').click()); await p.waitForTimeout(500);
   const deals = await p.textContent('#dealsPanel');
-  ok(/Deals coming soon/.test(deals) && /We may earn a commission/.test(deals) && await p.$('#listBiz'), 'Driver Deals shows the empty state, the disclosure, and List your business');
+  ok(/FileFlo/.test(deals) && /We may earn a commission/.test(deals) && /getfileflo\.com/.test(await p.locator('#dealsPanel').innerHTML()) && await p.$('#listBiz'), 'Driver Deals shows the FileFlo partner card, the commission disclosure, and List your business');
   await shot('16-deals'); await audit('Driver Deals'); await close();
   await openPanel('mePanel'); await ev(() => document.querySelector('#openGov')?.click()); await p.waitForTimeout(2500);
   { const gov = await ev(() => document.querySelector('#govPanel')?.innerText || ''); ok(/Gov Contracts/.test(gov) && /SAM\.gov/.test(gov) && /Can I bid\? Checklist/i.test(gov) && !/subscribe|\$\d+\s*\/\s*mo/i.test(gov), 'Gov Contracts opens from Me with SAM.gov links and the checklist, free for drivers'); }

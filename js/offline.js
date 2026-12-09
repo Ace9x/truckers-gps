@@ -133,7 +133,7 @@ body.driving #dock,body.driving #sideBtns,body.driving #banner,body.driving #tri
   async function renderNet() { const n = await outbox.size().catch(() => 0), el = $('#netPill'); S.outboxSize = n;
     if (online()) { el.className = n ? '' : 'ok'; el.textContent = n ? `● Online — sending ${n} report${n > 1 ? 's' : ''}…` : '● Online'; if (!n) setTimeout(() => el.classList.add('ok'), 2500); }
     const hl = $('#hzLive'); if (hl && !online()) { hl.textContent = '● live reports: offline — saved on phone'; hl.style.color = '#fc6'; }
-    if (!online()) { el.className = 'off'; el.textContent = `⚡ OFFLINE${S.nav ? ' — navigation still working' : ''}${n ? ` · ${n} report${n > 1 ? 's' : ''} waiting` : ''}`; } }
+    if (!online()) { el.className = 'off'; el.textContent = `⚡ OFFLINE — follow the saved route. Check your connection. Obey posted signs.${n ? ` · ${n} report${n > 1 ? 's' : ''} waiting` : ''}`; } }
   S.renderNet = renderNet;
 
   // ----- wrap backend: queue when offline or send fails -----
