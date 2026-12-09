@@ -18,7 +18,7 @@ await A.waitForFunction(() => TruckNav.traffic.cur?.sources.includes('NYC DOT'),
 const rp = await A.evaluate(() => ({ rows: [...document.querySelectorAll('.tf-row')].map(e => e.textContent), box: document.querySelector('#tfBox')?.textContent, links: [...document.querySelectorAll('#tfBox a')].map(a => a.href), cur: TruckNav.traffic.cur && { d: Math.round(TruckNav.traffic.cur.delay), src: TruckNav.traffic.cur.sources, cov: TruckNav.traffic.cur.coverage } }));
 ok(rp.cur?.src.includes('NYC DOT'), `route Hunts Point → Washington Heights uses real NYC DOT data (sources ${rp.cur?.src}): delay ${Math.round((rp.cur?.d || 0) / 60)} min, coverage ${Math.round((rp.cur?.cov || 0) * 100)}%`);
 ok(rp.rows.length >= 1 && rp.rows.every(r => /Traffic:/.test(r)), `Traffic row on every route option: ${rp.rows.join(' | ')}`);
-ok(rp.links.some(h => h.startsWith('https://waze.com/ul')) && rp.links.some(h => h.includes('google.com/maps/dir')), 'Waze / Google / Apple second-opinion deep links present');
+ok(!/waze\.com/i.test(rp.box || '') && /Follow this RigRoute|saved route|posted signs/i.test(rp.box || ''), 'route guidance stays in RigRoute and does not link out to another nav app');
 await A.screenshot({ path: `${SHOTS}/01-route-options-traffic-row.png` });
 await A.evaluate(() => { document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden')); TruckNav.map.jumpTo({ center: [-73.90, 40.74], zoom: 10.6 }); }); await A.waitForTimeout(3000);
 await A.screenshot({ path: `${SHOTS}/02-nyc-traffic-layer.png` });

@@ -10,7 +10,8 @@
 body.st-nav #bDist{font-size:3rem;font-weight:800}
 body.st-nav #bArrow{font-size:2.125rem}
 /* #4 tabular figures for every number that counts down */
-#bDist,#tEta,#tLeft,#tDist,#speed,#hudDist,#hudSpeed,#dockHos,.trc-big b,#hDrive,#hWin,#hBreak,#hCycle{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","cv11"}
+/* A-001: tabular figures only. "cv11" is not in this font; asking for it blanked the ETA and the turn distance in some browsers. */
+#bDist,#tEta,#tLeft,#tDist,#speed,#hudDist,#hudSpeed,#dockHos,.trc-big b,#hDrive,#hWin,#hBreak,#hCycle{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 /* #3 the arrow turns orange within 500 ft — the only change */
 #banner.near #bArrow,#banner.near #bArrow svg{color:var(--d2-route);fill:var(--d2-route)}
 /* #1 drive mode: only maneuver, distance, ETA and a hazard slot while moving */

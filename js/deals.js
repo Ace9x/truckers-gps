@@ -1,6 +1,6 @@
 // Get dispatched, Driver Deals, and listing inquiries. RigRoute stays free. Nothing here charges a driver.
 import { sb } from './cloud.js';
-import { DEAL_CATS, withUtm } from './dealslogic.js';
+import { DEAL_CATS, PARTNERS, promosAllowed, withUtm } from './dealslogic.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,17 +25,30 @@ async function loadLists() {
   }
 }
 
+function partnerRows() {
+  const remote = (window.TruckNav?.partners || []).filter(r => r && r.active !== false);
+  const byId = new Map(PARTNERS.filter(r => r.active !== false).map(r => [r.id, r]));
+  for (const r of remote) byId.set(r.id || r.url || r.name, r);
+  return [...byId.values()];
+}
+function driving() {
+  const mph = ((window.TruckNav?.pos?.speed) || 0) * 2.23694;
+  return !promosAllowed({ nav: document.body.classList.contains('nav') || document.body.classList.contains('driving'), mph: document.body.classList.contains('moving') ? Math.max(mph, 6) : mph });
+}
 function renderDeals() {
   const box = $('#dealsBody'); if (!box) return;
-  const rows = (window.TruckNav?.partners || []).filter(r => r.active);
+  if (driving()) { box.innerHTML = '<p id="dealsParked">Deals stay hidden while you are driving. Open them when you are parked.</p>'; return; }
+  const rows = partnerRows();
   if (!rows.length) { box.innerHTML = '<p id="dealsEmpty">Deals coming soon</p>'; return; }
+  const tr = s => globalThis.RRI18N?.t?.(s) || s;
   box.innerHTML = DEAL_CATS.map(cat => {
     const list = rows.filter(r => r.category === cat.id);
     if (!list.length) return '';
-    return `<h3>${esc(cat.label)}</h3>` + list.map(r => {
+    return `<h3>${esc(tr(cat.label))}</h3>` + list.map(r => {
       const href = withUtm(r.url);
       const name = href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name);
-      return `<div class="deal"><b>${name}</b>${r.blurb ? `<p class="small">${esc(r.blurb)}</p>` : ''}</div>`;
+      const disc = r.disclosure || 'We may earn a commission';
+      return `<div class="deal"><span class="disc">${esc(tr(disc))}</span><b>${name}</b>${r.blurb ? `<p class="small">${esc(tr(r.blurb))}</p>` : ''}</div>`;
     }).join('');
   }).join('') || '<p id="dealsEmpty">Deals coming soon</p>';
 }
@@ -69,6 +82,7 @@ function mount() {
   head?.insertAdjacentHTML('afterend', `<div id="revEntry"><button type="button" id="openDispatch" class="big">Get dispatched</button><button type="button" id="openDeals" class="big">Driver Deals</button></div>`);
   $('#openDispatch').onclick = () => openPanel('dispatchPanel');
   $('#openDeals').onclick = () => { openPanel('dealsPanel'); renderDeals(); };
+  new MutationObserver(() => { if ($('#dealsPanel') && !$('#dealsPanel').classList.contains('hidden')) renderDeals(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   if (!$('#dispatchPanel')) {
     document.body.insertAdjacentHTML('beforeend', `<section id="dispatchPanel" class="panel hidden"><div class="phead"><h2>Get dispatched</h2><button class="close" type="button">✕</button></div>
       <p>${esc(OFFER)}</p><p class="small">RigRoute stays free. This is a dispatch service, not a charge for the map.</p>
@@ -84,7 +98,7 @@ function mount() {
         <button class="big" type="submit">Send</button><p id="dlMsg" class="small" role="status"></p>
       </form></section>
       <section id="dealsPanel" class="panel hidden"><div class="phead"><h2>Driver Deals</h2><button class="close" type="button">✕</button></div>
-        <p class="small" id="dealsDisc">We may earn a commission.</p><div id="dealsBody"><p id="dealsEmpty">Deals coming soon</p></div>
+        <p class="small" id="dealsDisc">We may earn a commission.</p><div id="dealsBody"></div>
         <button type="button" id="listBiz" class="big">List your business</button></section>
       <section id="listPanel" class="panel hidden"><div class="phead"><h2>List your business</h2><button class="close" type="button">✕</button></div>
         <p class="small">Tell us about a truck stop, shop, or other place drivers use. This does not put a pin on the navigation map.</p>

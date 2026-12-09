@@ -91,3 +91,27 @@ html body #limitSign i{margin-top:0;letter-spacing:.08em}
 .trc-help{margin:8px 0} .trc-help p{margin:0 0 8px;font-weight:800} .trc-help .row{display:flex;gap:8px} .trc-help .row button,.trc-help #helpSend{flex:1;min-height:48px}
 .trc-help textarea{width:100%;min-height:72px;margin:6px 0}
 .scale-marker{font-size:22px;line-height:1;filter:drop-shadow(0 1px 1px #0008)}
+/* A-001: the turn banner and the arrival time must keep their own ink. Body color fades for 2s on a day/night change, and driving mode freezes that fade, which left these readouts the same color as the night bar. */
+html body #banner,html body #bDist,html body #bArrow{color:#f4f7fb}
+html body #bInstr{color:#e8edf3}
+html body .bText{flex:1;min-width:0}
+html body #bDist,html body #bInstr,html body #tEta,html body #tLeft,html body #tDist,html body #speed,html body #banner{transition:none!important}
+html body #tripBar,html body #tripBar b,html body #tLeft,html body #tDist,html body #speed{color:var(--fg,#e8edf3)}
+html body #tEta{color:#3dd68c}
+html[data-theme=light] body #tripBar,html[data-theme=light] body #tLeft,html[data-theme=light] body #tDist,html[data-theme=light] body #speed{color:#121821}
+html[data-theme=light] body #tEta{color:#0b7a45}
+#osmCredit{position:absolute;z-index:7;left:auto;right:8px;bottom:calc(78px + var(--safe-b,0px));margin:0;max-width:min(220px,58vw);padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;font:600 11px/1.35 var(--font,system-ui,sans-serif);text-align:right;pointer-events:auto}
+#osmCredit a{color:#fff;text-decoration:underline}
+body.nav #osmCredit,body.st-nav #osmCredit,body.st-arriving #osmCredit{right:96px;bottom:calc(100px + var(--safe-b,0px))}
+body.driving #osmCredit{right:8px;bottom:calc(16px + var(--safe-b,0px));left:auto}
+#safetyAck{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#safetyAck .sa-card{width:min(480px,100%);background:#161c24;color:#f4f7fb;border-radius:18px;padding:18px 16px calc(16px + var(--safe-b,0px));box-shadow:0 -12px 40px #000c}
+#safetyAck h2{margin:0 0 8px;font-size:22px}
+#safetyAck p{margin:0 0 14px;font-size:17px;line-height:1.4}
+#safetyAck button{width:100%}
+.deal{border:1px solid var(--line,#2A2A2D);border-radius:16px;padding:12px 14px;margin:10px 0;background:rgba(255,255,255,.04)}
+.deal .disc{display:block;width:max-content;margin:0 0 8px;padding:3px 8px;border-radius:999px;background:#ff9500;color:#111;font:800 11px/1.2 var(--font,system-ui);letter-spacing:.04em;text-transform:uppercase}
+.deal a{color:#ffb340;font-weight:800}
+.deal p{margin:6px 0 0}
+body.nav #dealsPanel .deal,body.moving #dealsPanel .deal,body.driving #dealsPanel .deal{display:none!important}
+.ax-card .ax-tag{opacity:1;background:#ff9500;color:#111;font-weight:800;padding:2px 6px;border-radius:999px}

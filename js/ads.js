@@ -26,7 +26,7 @@
   function renderHouse(el) {
     if (!house.length) { el.hidden = true; return; }
     const h = house[Math.floor(Math.random() * house.length)];
-    el.innerHTML = `<div class="ax-card"><div><div class="ax-tag">From us</div><a href="${h.u}" target="_blank" rel="noopener">${h.t}</a></div><button class="ax-x" aria-label="Hide">×</button></div>`;
+    el.innerHTML = `<div class="ax-card"><div><div class="ax-tag">Sponsored</div><a href="${h.u}" target="_blank" rel="noopener">${h.t}</a><div class="ax-tag">We may earn a commission</div></div><button class="ax-x" aria-label="Hide">×</button></div>`;
     el.querySelector('.ax-x').onclick = () => { sessionStorage.setItem('ax_closed', '1'); refresh(); };
   }
   let netLoaded = false;

@@ -1,5 +1,16 @@
 [
  {
+  "version": "3.36.0",
+  "date": "2026-12-09",
+  "items": [
+   "Starting navigation shows the arrival time and the next turn. The turn line and the arrival time keep their own color, so they stay readable at night.",
+   "Before the first trip, a notice says to obey posted signs and that RigRoute is guidance only. The Terms spell out that disclaimer and the limit of liability.",
+   "The map shows © OpenStreetMap contributors, plus OpenFreeMap, Valhalla and Photon. Satellite view also names USGS The National Map.",
+   "Offline guidance stays inside RigRoute: follow the saved route, check your connection, and obey posted signs.",
+   "Driver Deals lists FileFlo for trucking compliance, with a commission label. Partner cards are hidden while you are driving. RigRoute stays free."
+  ]
+ },
+ {
   "version": "3.35.1",
   "date": "2026-12-03",
   "items": [

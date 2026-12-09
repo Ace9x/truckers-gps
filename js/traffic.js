@@ -1,9 +1,9 @@
 // Live traffic: free sources (NYC DOT keyless, optional free TomTom / HERE developer keys) + anonymous RigRoute crowd speeds over free Nostr relays.
-// Colors the map, adds traffic-aware ETA, jam alerts ahead, truck-safe faster-route suggestions, and Waze/Google/Apple second-opinion links.
+// Colors the map, adds traffic-aware ETA, jam alerts ahead, and truck-safe faster-route suggestions.
 import { finalizeEvent, generateSecretKey } from './vendor/nostr.js';
 import { geohash, ghNeighbors } from './hazlogic.js';
 import { cumulative, decodePolyline } from './logic.js';
-import { LEVELS, level, segKey, aggregate, routeTraffic, jamText, rerouteDecision, ageText, wazeLink, gmapsLink, appleLink, parseNycDot, freshLinks, linkObs, traceRequest, parseTrace, parseHere, parseTomTom, MPH, MI } from './trafficlogic.js';
+import { LEVELS, level, segKey, aggregate, routeTraffic, jamText, rerouteDecision, ageText, parseNycDot, freshLinks, linkObs, traceRequest, parseTrace, parseHere, parseTomTom, MPH, MI } from './trafficlogic.js';
 import { RELAYS } from './hazards.js';
 
 import { KEYS } from './keys.js';
@@ -46,7 +46,7 @@ export function init(S, { $, map, say, toast, esc, LS }) {
     ttLayers();
   }
   // TomTom live traffic as VECTOR tiles, styled like Google Maps: thin road-hugging lines (green only on highways/major roads), under labels + route.
-  // Incidents: small round Waze-style icons from z11. On tile errors (bad key / wrong domain / quota) we drop them and fall back to NYC DOT + crowd + Waze panel.
+  // Incidents: small round icons from z11. On tile errors (bad key / wrong domain / quota) we drop them and fall back to NYC DOT and crowd speeds.
   const GT = { free: '#63D668', slow: '#FF974D', heavy: '#F23C32', jam: '#811F1F' };
   const ttUrl = path => `https://api.tomtom.com/traffic/map/4/tile/${path}/{z}/{x}/{y}.pbf?key=${encodeURIComponent(T.keys.tomtom)}`;
   // above every basemap road (dark style has a water label before the roads), below road/place labels and our route line
@@ -86,7 +86,7 @@ export function init(S, { $, map, say, toast, esc, LS }) {
     if (!map.getSource('ttinc')) map.addSource('ttinc', { type: 'vector', tiles: [ttUrl('incidents')], minzoom: 0, maxzoom: 22 });
     incImages();
     if (!map.getLayer('ttinc')) map.addLayer({ id: 'ttinc', type: 'symbol', source: 'ttinc', 'source-layer': 'Traffic incident POI', minzoom: 11,
-      // Waze-style: accidents, closures, hazards, broken-down cars always; roadworks from z13; jams only when severe (magnitude 3+) from z12
+      // Accidents, closures, hazards and broken-down cars always; roadworks from z13; jams only when severe (magnitude 3+) from z12
       filter: ['all', ['!', ['has', 'cluster_id']], ['!=', ['get', 'poi_type'], 'end_poi'], ['let', 'c', ['to-number', ['coalesce', ['get', 'icon_category'], ['get', 'icon_category_0'], 0]], ['any',
         ['in', ['var', 'c'], ['literal', [1, 3, 7, 8, 14, 2, 4, 5, 10, 11]]], ['all', ['==', ['var', 'c'], 9], ['>=', ['zoom'], 13]], ['all', ['==', ['var', 'c'], 6], ['>=', ['to-number', ['coalesce', ['get', 'magnitude'], 0]], 3], ['>=', ['zoom'], 12]]]]],
       layout: { 'icon-image': ['concat', 'tti-', ['to-string', ['match', ['coalesce', ['get', 'icon_category'], ['get', 'icon_category_0'], 0], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14], ['coalesce', ['get', 'icon_category'], ['get', 'icon_category_0']], 0]]],
@@ -197,13 +197,12 @@ export function init(S, { $, map, say, toast, esc, LS }) {
       const lv = level(tr.delay > 0 ? r.time / (r.time + tr.delay) : 1);
       row.innerHTML = !tr.sources.length ? '🚦 Traffic: <span class="muted">no live data for this area</span>' : `🚦 Traffic: <b style="background:${lv.color}">${tr.delay >= 60 ? '+' + Math.round(tr.delay / 60) + ' min' : 'no delay'}</b> · ETA ${new Date(Date.now() + (r.time + tr.delay) * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} <span class="muted">(${tr.sources.join(', ')})</span>`; });
     let tb = $('#tfBox'); if (!tb) { tb = document.createElement('div'); tb.id = 'tfBox'; box.after(tb); }
-    const d = S.dest, o = S.pos; tb.innerHTML = `<div>${esc(srcLine(T.cur))}</div>${d ? `<div class="muted small" style="margin-top:4px">Second opinion on traffic (car apps — they do NOT know truck restrictions; keep driving the RigRoute truck route):</div><div class="links"><a target="_blank" rel="noopener" href="${wazeLink(d)}">Waze</a><a target="_blank" rel="noopener" href="${gmapsLink(o, d)}">Google Maps</a><a target="_blank" rel="noopener" href="${appleLink(d)}">Apple Maps</a><button type="button" class="textlink" id="wazeOpen">Waze live map here</button></div>` : ''}`; }
-  // Waze live-map embed (official embed.waze.com iframe — Waze has no public traffic API). Its own panel, so the multi-tap lock hides it while moving.
-  document.addEventListener('click', e => { if (!e.target.closest('#wazeOpen')) return; let p = $('#wazePanel'); const c = S.pos || S.dest || { lat: 40.75, lon: -73.95 }, lon = c.lon ?? c.lng;
-    if (!p) { p = document.createElement('div'); p.id = 'wazePanel'; p.className = 'panel hidden'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Waze live map');
-      p.innerHTML = `<div class="row" style="justify-content:space-between"><b>Waze live map</b><button type="button" id="wazeClose" aria-label="Close Waze map">✕</button></div><p class="small muted">Car traffic and reports from Waze users. It does <b>not</b> know truck restrictions; keep following the RigRoute truck route.</p><iframe id="wazeFrame" title="Waze live map" width="100%" height="420" style="border:0;border-radius:10px" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-      document.body.appendChild(p); $('#wazeClose').onclick = () => p.classList.add('hidden'); }
-    document.querySelectorAll('.panel').forEach(x => x !== p && x.classList.add('hidden')); $('#wazeFrame').src = `https://embed.waze.com/iframe?zoom=13&lat=${(+c.lat).toFixed(4)}&lon=${(+lon).toFixed(4)}&pin=1`; p.classList.remove('hidden'); });
+    const tr = s => globalThis.RRI18N?.t?.(s) || s;
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    const guide = offline
+      ? "You're offline. Follow the route saved on this phone. Check your connection when you can. Always obey posted signs."
+      : 'Follow this RigRoute. It is guidance only. Always obey posted signs, height, weight and hazmat restrictions.';
+    tb.innerHTML = `<div>${esc(srcLine(T.cur))}</div><p class="small muted" id="routeGuide">${esc(tr(guide))}</p>`; }
   new MutationObserver(() => { if ([...$('#alts').querySelectorAll('.alt')].some(e => !e.querySelector('.tf-row'))) renderPanel(); }).observe($('#alts'), { childList: true });
   // ---------- while driving: jam alerts + reroute suggestion ----------
   const warned = new Map(); let banner, lastCheck = 0, suggesting = false;
@@ -217,7 +216,7 @@ export function init(S, { $, map, say, toast, esc, LS }) {
         showBanner(`<div class="t">🚦 ${esc(txt)}<div class="d">${s.mph} mph · ${esc(tr.sources.join(' + '))} · ${ageText(Date.now() - tr.newest)}</div></div>`, s.level === 'slow' ? 'slow' : '', [['✕', null, true]]); } }
     if (Date.now() - lastCheck > 120e3 && tr.delay >= T.thresholdMin * 60 && !suggesting) { lastCheck = Date.now(); suggest(tr); } }
   async function suggest(tr) { suggesting = true; try { const from = S.pos, to = S.dest; if (!from || !to || !S.valhalla) return;
-      // truck costing on every candidate: clearance/weight/hazmat/length restrictions kept. Also ask for a route that steers around the worst jam (Waze-style).
+      // truck costing on every candidate: clearance/weight/hazmat/length restrictions kept. Also ask for a route that steers around the worst jam.
       const along = S.along || 0, worst = [...tr.slowdowns].filter(s => s.end > along).sort((a, b) => b.delay - a.delay)[0], ex = [];
       if (worst) for (let a = Math.max(worst.start, along + 300); a < Math.min(worst.end, worst.start + 3000); a += 250) { const i = S.route.cum.findIndex(c => c >= a); if (i > 0) ex.push(sq(S.route.line[i], 40)); }
       const [r1, r2] = await Promise.all([S.valhalla(from, to, S.costingFor?.() || 'truck', { alternates: 2, heading: from.heading }).catch(() => []), ex.length ? S.valhalla(from, to, S.costingFor?.() || 'truck', { heading: from.heading, exclude: ex }).then(r => [r]).catch(() => []) : []]);

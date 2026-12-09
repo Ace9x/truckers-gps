@@ -36,7 +36,7 @@ function look(d, k) { let v = own(d, k); if (v != null) return v;
   for (const [re, val, mine] of pats) { if (mine !== (d === dict)) continue; const m = k.match(re); if (m) return val.replace(/\{(\d)\}/g, (_, i) => tq(m[+i + 1])); }
   return null; }
 // proper names, brands, hosts and codes are never translated (and never "missing")
-const KEEP = /^(ACE|Ace|RigRoute( GPS| Dispatch)?|Apple Maps|Google Maps|Waze|OpenFreeMap|OpenStreetMap contributors|Overpass|Photon|Valhalla|USGS The National Map|Map ©|Port Newark|Pilot Travel Center|Whitney Houston Service Area|TomTom|HERE|ElevenLabs|NYC DOT|GPS|SOS|OK|MPH|CDL|TWIC|E-ZPass|PrePass|Drivewyze)$|^(wss:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+$|^([A-Z]{2,3} \{\d\}( · )?)+$/;
+const KEEP = /^(ACE|Ace|RigRoute( GPS| Dispatch)?|FileFlo|OpenFreeMap|OpenStreetMap contributors|Overpass|Photon|Valhalla|USGS The National Map|Map ©|Port Newark|Pilot Travel Center|Whitney Houston Service Area|TomTom|HERE|ElevenLabs|NYC DOT|GPS|SOS|OK|MPH|CDL|TWIC|E-ZPass|PrePass|Drivewyze)$|^(wss:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+$|^([A-Z]{2,3} \{\d\}( · )?)+$/;
 const CLOCK = /^(\{\d\}|[\s\d.:,°F\/-]|AM|PM|am|pm|오전|오후|ጥዋት|ከሰዓት)+$/u; // locale-formatted times/temps (Intl output), not app text
 function isDone(k) { if (done.has(k) || KEEP.test(k) || CLOCK.test(k)) return true;
   if (!/\s/.test(k) && words.has(k.replace(TRAIL, '').replace(LEAD, ''))) return true; // one translated word left alone by markup

@@ -57,9 +57,6 @@ export function rerouteDecision(cur, alts, { minDelay = 300, minSave = 180 } = {
   for (const a of alts) { const t = a.time + a.delay; if (curT - t >= minSave && (!best || t < best.total)) best = { ...a, total: t, save: curT - t }; }
   return best; }
 export const ageText = ms => ms < 90e3 ? 'live' : ms < 3600e3 ? `${Math.round(ms / 60e3)} min old` : `${(ms / 3600e3).toFixed(1)} h old`;
-export const wazeLink = (d) => `https://waze.com/ul?ll=${d.lat.toFixed(6)},${d.lon.toFixed(6)}&navigate=yes`;
-export const gmapsLink = (o, d) => `https://www.google.com/maps/dir/?api=1${o ? `&origin=${o.lat.toFixed(6)},${o.lon.toFixed(6)}` : ''}&destination=${d.lat.toFixed(6)},${d.lon.toFixed(6)}&travelmode=driving`;
-export const appleLink = (d) => `https://maps.apple.com/?daddr=${d.lat.toFixed(6)},${d.lon.toFixed(6)}&dirflg=d`;
 // Parse NYC DOT real-time speeds rows → link features (keyless, data.cityofnewyork.us i4gi-tjb9).
 // NYC DOT link_points are often truncated/garbled ("40.7," fragments, swapped or missing pairs). Keep only points inside the
 // NYC region, split the polyline wherever consecutive points jump > maxJump metres, and keep pieces with >= 2 points.

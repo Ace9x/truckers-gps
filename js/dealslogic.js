@@ -4,11 +4,30 @@ import { haversine } from './logic.js';
 export const SEARCH_RADIUS_M = 80467; // about 50 miles, the same "near you" line search already uses
 export const ROUTE_POI_M = 1700;
 export const DEAL_CATS = [
+  { id: 'compliance', label: 'Compliance' },
   { id: 'fuel', label: 'Fuel discount cards' },
   { id: 'insurance', label: 'Truck insurance quotes' },
   { id: 'eld', label: 'ELDs' },
   { id: 'factoring', label: 'Factoring' },
 ];
+
+// Add a partner by appending one object. url must be http(s). disclosure is shown on the card.
+export const PARTNERS = [
+  {
+    id: 'fileflo',
+    name: 'FileFlo',
+    category: 'compliance',
+    blurb: 'Trucking compliance services',
+    url: 'https://www.getfileflo.com/compliance-department?ref=UMSBXS',
+    disclosure: 'We may earn a commission',
+    active: true,
+  },
+];
+
+// Same gate as the ad slots: hidden while navigating or above 5 mph. Shown when parked and not navigating.
+export function promosAllowed({ nav = false, mph = 0 } = {}) {
+  return !nav && !(mph > 5);
+}
 
 export function withUtm(url) {
   if (!url) return '';

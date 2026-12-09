@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { withUtm, mergeSearch, decorateRoutePois, SEARCH_RADIUS_M } from '../js/dealslogic.js';
+import { withUtm, mergeSearch, decorateRoutePois, SEARCH_RADIUS_M, PARTNERS, promosAllowed } from '../js/dealslogic.js';
+
+test('partner list is data, FileFlo is labeled, and cards hide while driving', () => {
+  const f = PARTNERS.find(p => p.id === 'fileflo');
+  assert.ok(f && f.active && f.category === 'compliance');
+  assert.equal(f.disclosure, 'We may earn a commission');
+  assert.match(f.url, /^https:\/\/www\.getfileflo\.com\/compliance-department\?ref=UMSBXS$/);
+  assert.equal(promosAllowed({ nav: false, mph: 0 }), true);
+  assert.equal(promosAllowed({ nav: true, mph: 0 }), false);
+  assert.equal(promosAllowed({ nav: false, mph: 6 }), false);
+});
 
 test('deal links carry the rigroute source and no invented affiliate id', () => {
   const u = new URL(withUtm('https://example.com/fuel?x=1'));
