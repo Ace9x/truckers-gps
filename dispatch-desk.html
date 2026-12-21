@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RigRoute Dispatch Desk</title>
+<style>
+  body{font:16px/1.4 system-ui,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:16px}
+  main{max-width:1100px;margin:0 auto}
+  a{color:#58a6ff}
+  h1{font-size:22px;margin:0 0 8px}
+  h2{font-size:18px;margin:22px 0 8px}
+  .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+  .k div{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px}
+  .k b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+  .k span{color:#8b949e;font-size:13px}
+  form,table{background:#161b22;border:1px solid #30363d;border-radius:12px}
+  form{padding:12px;display:grid;gap:8px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#8b949e}
+  input,select,button{font:inherit;min-height:44px;border-radius:10px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;padding:8px 10px}
+  button{background:#ff9500;color:#111;font-weight:700;border:0;cursor:pointer}
+  button.ghost{background:#21262d;color:#e6edf3}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+  .scroll{overflow:auto;border:1px solid #30363d;border-radius:12px}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid #30363d;vertical-align:top;font-size:14px}
+  th{color:#8b949e;font-weight:600}
+  #deskBanner{min-height:1.2em;color:#ffb340}
+  .small{color:#8b949e;font-size:13px}
+  #deskApp[hidden]{display:none}
+  @media(max-width:700px){body{padding:12px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>RigRoute Dispatch Desk</h1>
+  <p class="small">Owner view. Drivers do not use this page. Fee is 5% of linehaul on loads that are not cancelled. <a href="admin-stats.html">Active users</a> · <a href="./">App</a></p>
+  <p id="who">Loading…</p>
+  <p id="deskBanner" role="status"></p>
+  <div id="deskApp" hidden>
+    <div class="k">
+      <div>Carrier leads<b id="kLeads">0</b></div>
+      <div>Active trucks<b id="kTrucks">0</b></div>
+      <div>Booked loads<b id="kLoads">0</b></div>
+      <div>Linehaul<b id="kLinehaul">$0.00</b></div>
+      <div>Dispatch fees (5%)<b id="kFees">$0.00</b></div>
+    </div>
+    <p class="small" id="srcNote"></p>
+    <div class="row"><button type="button" id="exJson" class="ghost">Export JSON</button><button type="button" id="exCsv" class="ghost">Export CSV</button></div>
+
+    <h2>Carrier leads</h2>
+    <p class="small">Sent from the RigRoute Dispatch section in the app. Track truck copies the carrier onto the desk.</p>
+    <div class="scroll"><table><thead><tr><th>When</th><th>Name</th><th>Phone</th><th>Email</th><th>MC/DOT</th><th>Equipment</th><th>Home base</th><th>Lanes</th><th>Factoring</th><th>Packet</th><th></th></tr></thead><tbody id="leadRows"></tbody></table></div>
+
+    <h2>Dispatched trucks</h2>
+    <form id="truckForm">
+      <div class="grid">
+        <label>Carrier<input id="tkName" required maxlength="80"></label>
+        <label>Phone<input id="tkPhone" maxlength="40" inputmode="tel"></label>
+        <label>Equipment<select id="eqNew"></select></label>
+        <label>Status<select id="tkStatus"><option value="active">Active</option><option value="idle">Idle</option></select></label>
+      </div>
+      <label>Note<input id="tkNote" maxlength="400"></label>
+      <button type="submit">Add truck</button>
+    </form>
+    <div class="scroll"><table><thead><tr><th>Carrier</th><th>Phone</th><th>Equipment</th><th>Status</th><th>Note</th><th></th></tr></thead><tbody id="truckRows"></tbody></table></div>
+
+    <h2>Booked loads</h2>
+    <form id="loadForm">
+      <div class="grid">
+        <label>Truck<select id="dkTruck"></select></label>
+        <label>Carrier, if not listed<input id="ldCarrier" maxlength="80"></label>
+        <label>Ref<input id="ldRef" maxlength="80"></label>
+        <label>Lane<input id="ldLane" maxlength="160" placeholder="NJ to GA"></label>
+        <label>Linehaul $<input id="ldHaul" required type="number" min="0" max="1000000" step="0.01" inputmode="decimal"></label>
+      </div>
+      <label>Note<input id="ldNote" maxlength="400"></label>
+      <button type="submit">Add booked load</button>
+    </form>
+    <p class="small">The fee column is 5% of that linehaul. Cancelled loads stay on the list and drop out of the totals.</p>
+    <div class="scroll"><table><thead><tr><th>Carrier</th><th>Ref</th><th>Lane</th><th>Linehaul</th><th>Fee</th><th>Status</th><th></th></tr></thead><tbody id="loadRows"></tbody></table></div>
+  </div>
+</main>
+<script type="module" src="js/dispatchdesk.js"></script>
+</body>
+</html>
