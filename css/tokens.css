@@ -1,11 +1,11 @@
 /* Ace9x shared design system — tokens + components. Theme per app by overriding the --brand* / --surface* vars on :root or [data-theme]. */
 :root{
   /* brand (override per app) */
-  --brand:#2563eb; --brand-2:#60a5fa; --brand-ink:#ffffff; --brand-grad:linear-gradient(135deg,var(--brand-2),var(--brand));
+  --brand:#007A53; --brand-2:#1FA36F; --brand-ink:#F8FAFC; --brand-grad:var(--brand);
   /* surfaces (light default) */
   --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f2f3f5; --surface-3:#e9ebef; --line:#e3e5e9;
   --text:#0f1115; --text-2:#5b6270; --text-3:#8a909c;
-  --ok:#16a34a; --warn:#d97706; --danger:#dc2626; --info:#2563eb;
+  --ok:#007A53; --warn:#F59E0B; --danger:#dc2626; --info:#007A53;
   /* spacing (4px base) */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-12:48px;
   /* radius */
@@ -28,7 +28,7 @@
 .ds-ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--tap);padding:0 var(--s-5);border-radius:var(--r-md);border:1px solid transparent;font:var(--fw-semi) var(--fs-md)/1 var(--font);cursor:pointer;text-decoration:none;transition:transform var(--dur) var(--ease),background var(--dur)}
 .ds-btn:active{transform:scale(.98)} .ds-btn:disabled{opacity:.45;cursor:not-allowed}
-.ds-btn--primary{background:var(--brand-grad);color:var(--brand-ink)}
+.ds-btn--primary{background:var(--brand);color:var(--brand-ink)}
 .ds-btn--secondary{background:var(--surface-2);color:var(--text);border-color:var(--line)}
 .ds-btn--ghost{background:none;color:var(--brand)} .ds-btn--block{width:100%}
 .ds-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s-4)}

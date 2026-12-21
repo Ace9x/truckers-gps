@@ -39,7 +39,10 @@ await T(() => { const b = new maplibregl.LngLatBounds(); TruckNav.pois.forEach(p
 await page.waitForTimeout(2500); await shot('07-truck-stops');
 
 // Navigate with simulated GPS
-await T(() => TruckNav.startNav()); const steps = [];
+await T(() => TruckNav.startNav());
+ok(await T(() => !!document.querySelector('#safetyAck') && /Always obey posted/.test(document.querySelector('#safetyAck').textContent)), 'safety notice shown before navigation starts');
+await page.click('#safetyAckGo'); await page.waitForFunction(() => TruckNav.nav, null, { timeout: 5000 });
+const steps = [];
 for (let k = 0; k < 40; k++) { await T(([k]) => { const L = TruckNav.route.line, i = Math.min(L.length - 1, Math.floor(k / 40 * L.length * 0.5)); TruckNav.onFix({ lon: L[i][0], lat: L[i][1], speed: 26, heading: null, acc: 5, t: Date.now() + k * 1000 }); }, [k]); steps.push(await T(() => TruckNav.step)); }
 const uniq = [...new Set(steps)];
 ok(uniq.length >= 3 && steps.every((s, i) => !i || s >= steps[i - 1]), `turn-by-turn steps advance in order: ${uniq.join('→')}`);
@@ -216,7 +219,7 @@ ok(fp.eia > 1 && /EIA weekly average/.test(fp.box), `EIA weekly diesel baseline 
 ok(/^Cheapest diesel ahead: \$5\.80 at .+, \d+ miles/.test(fp.msg || '') && /driver-reported/.test(fp.card), `best-price mode voice: "${fp.msg}"; card labels source+age`);
 await T(() => document.querySelector('#priceBox').scrollIntoView()); await shot('v2-09-best-fuel-price');
 // Nav: speed limit sign + speeding alert + lanes
-const sp = await T(async () => { TruckNav.startNav(); TruckNav.opts.maxMph = 30; const r = TruckNav.route, ln = TruckNav.lanes[0];
+const sp = await T(async () => { TruckNav.startNav(); document.querySelector('#safetyAckGo')?.click(); TruckNav.opts.maxMph = 30; const r = TruckNav.route, ln = TruckNav.lanes[0];
   const i = Math.max(1, r.cum.findIndex(c => c >= ln.along - 300)); TruckNav.onFix({ lon: r.line[i][0], lat: r.line[i][1], speed: 22, acc: 5, t: Date.now() + 1000 });
   await new Promise(res => setTimeout(res, 300));
   return { lim: TruckNav.limitMph, posted: TruckNav.postedKph, sign: !document.querySelector('#limitSign').classList.contains('hidden'), over: document.querySelector('#speedBox').classList.contains('over'), said: TruckNav.spokenLog.filter(t => /Slow down/.test(t)), lanes: !document.querySelector('#lanes').classList.contains('hidden'), lhtml: document.querySelector('#lanes').innerHTML }; });
