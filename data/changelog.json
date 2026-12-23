@@ -1,5 +1,12 @@
 [
  {
+  "version": "3.38.1",
+  "date": "2026-12-23",
+  "items": [
+   "The bottom tabs stay readable in daylight: white labels on the dark tab bar, and every tab including Dispatch and Stops fits on a phone screen."
+  ]
+ },
+ {
   "version": "3.38.0",
   "date": "2026-12-23",
   "items": [
