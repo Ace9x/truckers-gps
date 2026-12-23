@@ -55,7 +55,7 @@ function installCard() {
 function mountSettings() {
   const me = $('#mePanel'); if (!me || $('#installSettings')) return;
   const row = document.createElement('div'); row.className = 'grow-row';
-  row.innerHTML = `<button type="button" id="installSettings" class="big">Add to Home Screen</button><button type="button" id="inviteDriver" class="big">Invite a driver</button>`;
+  row.innerHTML = `<button type="button" id="installSettings" class="big">Install app</button><button type="button" id="inviteDriver" class="big">Invite a driver</button>`;
   me.querySelector('.phead')?.after(row);
   $('#installSettings').onclick = () => openInstall({ auto: false });
   $('#inviteDriver').onclick = () => shareInvite();

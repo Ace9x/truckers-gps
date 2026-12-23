@@ -38,13 +38,15 @@ function laneState() { const l = $('#lanes'); document.body.classList.toggle('la
 // BUG-028: the lane bar, hazard card and alerts were pinned at fixed offsets, so a taller turn banner (or the windshield banner) covered them. Stack them under whatever banner is showing.
 const shown = e => e && !e.classList.contains('hidden') && getComputedStyle(e).display !== 'none';
 function stackTop() { const B = document.body, drive = B.classList.contains('driving'), top = drive ? $('#dTurn') : $('#banner'); const L = $('#lanes'), H = $('#hzBanner'), T = $('#tfBanner'), A = $('#alerts');
-  if (!(B.classList.contains('nav') || drive) || !shown(top) || (drive && !shown($('#drive')))) { [L, H, T, A, $('#thenBox'), $('#toast'), $('#wrongRoad')].forEach(x => { if (!x) return; x.style.top = ''; if (x.id === 'toast' || x.id === 'wrongRoad') { x.style.bottom = ''; x.style.zIndex = ''; } }); const C = $('.maplibregl-ctrl-bottom-right'); if (C) C.style.bottom = ''; return; }
+  if (!(B.classList.contains('nav') || drive) || !shown(top) || (drive && !shown($('#drive')))) { [L, H, T, A, $('#thenBox'), $('#toast'), $('#wrongRoad'), $('#netPill'), $('#restrictRail')].forEach(x => { if (!x) return; x.style.top = ''; if (x.id === 'toast' || x.id === 'wrongRoad' || x.id === 'netPill') { x.style.bottom = ''; x.style.zIndex = ''; } }); const C = $('.maplibregl-ctrl-bottom-right'); if (C) C.style.bottom = ''; return; }
   let y = Math.round(top.getBoundingClientRect().bottom);
   if (shown(L) && L.children.length) { L.style.top = y + 'px'; y = Math.round(L.getBoundingClientRect().bottom); } else if (L) L.style.top = '';
+  const NP = $('#netPill'); if (NP && !NP.classList.contains('ok') && getComputedStyle(NP).opacity !== '0') { NP.style.top = (y + 6) + 'px'; NP.style.bottom = 'auto'; NP.style.zIndex = '34'; y = Math.round(NP.getBoundingClientRect().bottom); } else if (NP) { NP.style.top = ''; NP.style.zIndex = ''; }
   const TB = $('#thenBox'); if (TB && shown(TB) && !drive) { TB.style.top = (y + 6) + 'px'; y = Math.round(TB.getBoundingClientRect().bottom); } else if (TB) TB.style.top = '';
   if (H && shown(H)) { H.style.top = (y + 8) + 'px'; y = Math.round(H.getBoundingClientRect().bottom); } else if (H) H.style.top = '';
   if (T && shown(T)) { T.style.top = (y + 8) + 'px'; y = Math.round(T.getBoundingClientRect().bottom); } else if (T) T.style.top = '';
   if (A) A.style.top = (y + 8) + 'px';
+  const RR = $('#restrictRail'); if (RR && shown(RR) && RR.children.length) RR.style.top = (y + 8) + 'px'; else if (RR) RR.style.top = '';
   // Notes sit fully under the turn card. A fixed top used to leave the duty-status line peeking out underneath it.
   for (const el of [$('#toast'), $('#wrongRoad')]) {
     if (el && shown(el)) { el.style.top = (y + 10) + 'px'; el.style.bottom = 'auto'; el.style.zIndex = '40'; y = Math.round(el.getBoundingClientRect().bottom); }
@@ -53,10 +55,10 @@ function stackTop() { const B = document.body, drive = B.classList.contains('dri
   // map credits (i) sit just above whichever bottom bar is showing
   const C = $('.maplibregl-ctrl-bottom-right'); if (C) { const bars = ['#dMid', '#dBtns', '#tripBar', '#navStack', '#nsMute', '#nsRecenter', '#nsReport'].map(s => $(s)).filter(e => shown(e) && e.getBoundingClientRect().height); const topB = Math.min(innerHeight, ...bars.map(e => e.getBoundingClientRect().top)); C.style.bottom = Math.max(0, Math.round(innerHeight - topB + 6)) + 'px'; const ib = C.querySelector('.maplibregl-ctrl-attrib-button')?.getBoundingClientRect(); if (ib?.height && ib.bottom > topB - 4) C.style.bottom = (parseFloat(C.style.bottom) + ib.bottom - topB + 6) + 'px'; /* the 44px (i) overflows its compact box */ } }
 let stRaf = 0; const stack = () => { if (!stRaf) stRaf = requestAnimationFrame(() => { stRaf = 0; stackTop(); }); }; S.restack = stack;
-addEventListener('resize', stack); setInterval(stackTop, 700); new MutationObserver(stack).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+addEventListener('resize', stack); addEventListener('orientationchange', () => setTimeout(stackTop, 80)); setInterval(stackTop, 700); new MutationObserver(stack).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 // ---------- Splash / brand ----------
-export const LOGO = `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><rect width="96" height="96" rx="22" fill="#161b22"/><rect x="1.5" y="1.5" width="93" height="93" rx="20.5" fill="none" stroke="#2b333f" stroke-width="3"/><path d="M30 78 L44 18 H52 L66 78" fill="none" stroke="#3a4350" stroke-width="5" stroke-linecap="round"/><path d="M48 26v8M48 44v8M48 62v8" stroke="#3a4350" stroke-width="3" stroke-linecap="round"/><path d="M48 22 L70 70 L48 59 L26 70 Z" fill="#ff9500" stroke="#161b22" stroke-width="3" stroke-linejoin="round"/></svg>`;
+export const LOGO = `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg"><rect width="96" height="96" rx="8" fill="#0E1114"/><rect x="3" y="3" width="90" height="90" rx="6" fill="none" stroke="#F8FAFC" stroke-width="4"/><rect x="10" y="10" width="76" height="76" rx="4" fill="#007A53"/><path d="M32 74 L44 22 H52 L64 74" fill="none" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/><path d="M48 30v8M48 46v8M48 62v8" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/><path d="M48 24 L68 68 L48 58 L28 68 Z" fill="#F59E0B" stroke="#0E1114" stroke-width="3" stroke-linejoin="round"/></svg>`;
 const sp = $('#splash'); if (sp) sp.innerHTML = `<div class="splashLogo">${LOGO}</div><h1>RigRoute <em>GPS</em></h1><p>Truck-safe navigation</p><div class="splashBar"><i></i></div>`;
 
 // ---------- Map style tuned for trucking ----------
@@ -195,10 +197,10 @@ setInterval(() => { state(); placeChip(); }, 1000); state();
 // The route line itself carries congestion colour via line-gradient (source has lineMetrics) instead of a second overlay line.
 function routeTraffic() { if (!map?.getLayer('route')) return;
   const W = ['interpolate', ['linear'], ['zoom'], 8, 8, 13, 9, 16, 10, 19, 10], WC = ['interpolate', ['linear'], ['zoom'], 8, 12, 13, 14, 16, 16, 19, 16];
-  if (!routeTraffic.styled) { try { map.setPaintProperty('route', 'line-width', W); map.setPaintProperty('route-casing', 'line-width', WC); map.setPaintProperty('route-casing', 'line-color', '#d7f3ff'); map.setPaintProperty('route', 'line-color', '#1a8cff'); if (map.getLayer('done')) map.setPaintProperty('done', 'line-opacity', 0.35); routeTraffic.styled = true; } catch {} }
+  if (!routeTraffic.styled) { try { map.setPaintProperty('route', 'line-width', W); map.setPaintProperty('route-casing', 'line-width', WC); map.setPaintProperty('route-casing', 'line-color', '#F8FAFC'); map.setPaintProperty('route', 'line-color', '#007A53'); if (map.getLayer('done')) map.setPaintProperty('done', 'line-opacity', 0.35); routeTraffic.styled = true; } catch {} }
   const T = S.traffic, r = S.route, g = r && T?.cur ? routeGradient(T.cur.slowdowns, r.length) : null, key = g ? JSON.stringify(g) : '';
   if (key === routeTraffic.key) return; routeTraffic.key = key;
-  try { map.setPaintProperty('route', 'line-gradient', g || ['interpolate', ['linear'], ['line-progress'], 0, '#38bdf8', 1, '#38bdf8']);
+  try { map.setPaintProperty('route', 'line-gradient', g || ['interpolate', ['linear'], ['line-progress'], 0, '#007A53', 1, '#007A53']);
     if (map.getLayer('tfRoute')) map.setLayoutProperty('tfRoute', 'visibility', 'none'); document.body.dataset.routeTraffic = g ? 'on' : 'off'; } catch (e) { console.warn('route gradient', e); } }
 if (map) { map.on('styledata', () => { routeTraffic.styled = false; routeTraffic.key = null; }); setInterval(routeTraffic, 1500); }
 

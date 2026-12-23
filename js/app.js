@@ -79,8 +79,8 @@ function addLayers() {
   for (const id of ['car', 'alts', 'route', 'done']) if (!map.getSource(id)) map.addSource(id, { type: 'geojson', data: empty, ...(id === 'route' ? { lineMetrics: true } : {}) }); // lineMetrics: route coloured by traffic via line-gradient
   if (!map.getLayer('car')) map.addLayer({ id: 'car', type: 'line', source: 'car', paint: { 'line-color': '#9e9e9e', 'line-width': 4, 'line-dasharray': [2, 2] } });
   if (!map.getLayer('alts')) map.addLayer({ id: 'alts', type: 'line', source: 'alts', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#78909c', 'line-width': 7, 'line-opacity': 0.8 } });
-  if (!map.getLayer('route-casing')) map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#d7f3ff', 'line-width': 14 } });
-  if (!map.getLayer('route')) map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1a8cff', 'line-width': 9 } });
+  if (!map.getLayer('route-casing')) map.addLayer({ id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#F8FAFC', 'line-width': 14 } });
+  if (!map.getLayer('route')) map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#007A53', 'line-width': 9 } });
   if (!map.getLayer('done')) map.addLayer({ id: 'done', type: 'line', source: 'done', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#607d8b', 'line-width': 8 } });
   if (!map.getSource('wz')) map.addSource('wz', { type: 'geojson', data: S.closureGeo || empty, cluster: true, clusterRadius: 45, clusterMaxZoom: 13, clusterProperties: { closed: ['max', ['case', ['get', 'closed'], 1, 0]] } }); // UX P8 / C3: clustered in the source
   if (!map.getLayer('wz')) map.addLayer({ id: 'wz', type: 'circle', source: 'wz', minzoom: 11, filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': ['case', ['get', 'closed'], 8, 5], 'circle-color': ['case', ['get', 'closed'], '#ff1744', '#ff9100'], 'circle-stroke-color': '#111', 'circle-stroke-width': 1.5 } });
@@ -546,11 +546,12 @@ function paintNavSeed(head) {
     $('#bArrow').textContent = arrow(m.type);
     $('#bDist').textContent = fmtDist((m.length || 0) * 1000 || r.length, U());
     // Off the line: keep the first maneuver on the banner (the then-line collapses on short screens) and say to head to the route. Do not advance the step.
-    $('#bInstr').textContent = head ? t('Head to route') + (street ? ' · ' + street : '') : (street || m.instruction || t('Head to route'));
+    if (head) $('#bInstr').innerHTML = `<span class="bHead">${esc(t('Head to route'))}</span>` + (street ? `<span class="bStreet">${esc(street)}</span>` : '');
+    else $('#bInstr').textContent = street || m.instruction || t('Head to route');
   } else if (head) {
     $('#bArrow').textContent = '↗';
     $('#bDist').textContent = fmtDist(Math.max(0, S.distFromRoute || 0), U());
-    $('#bInstr').textContent = t('Head to route');
+    $('#bInstr').innerHTML = `<span class="bHead">${esc(t('Head to route'))}</span>`;
   }
   const remT = (r.time || 0) + (S.trafficDelay || 0); S.remT = remT;
   const eta = showClock(Date.now() + remT * 1000); if (eta) $('#tEta').textContent = eta;

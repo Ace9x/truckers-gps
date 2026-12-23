@@ -1,5 +1,15 @@
 [
  {
+  "version": "3.38.0",
+  "date": "2026-12-23",
+  "items": [
+   "RigRoute now looks like a cab instrument: asphalt panels, Interstate green guidance, and highway-amber warnings.",
+   "Turn distance, ETA, speed, and truck size use tabular figures so they stay readable at arm's length.",
+   "The house promo slot is labeled From Ace Apps. Disclosure tags are 12 px with full contrast.",
+   "During guidance the OpenStreetMap credit stays on the map info button so it no longer covers the speed-limit sign. The offline notice sits under the turn banner."
+  ]
+ },
+ {
   "version": "3.37.0",
   "date": "2026-12-21",
   "items": [

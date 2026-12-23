@@ -16,7 +16,7 @@
   const css = document.createElement('style');
   css.textContent = `.ax-slot{margin:10px auto;max-width:728px;font:14px/1.4 system-ui,sans-serif}.ax-slot[hidden]{display:none!important}
 .ax-card{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(20,23,28,.92);color:#eef}
-.ax-card a{color:inherit;text-decoration:none;font-weight:600}.ax-tag{font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:.1em}
+.ax-card a{color:inherit;text-decoration:none;font-weight:600}.ax-tag{font-size:12px;opacity:1;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:#0E1114;background:#F59E0B;padding:3px 7px;border-radius:3px}
 .ax-x{background:none;border:0;color:inherit;font-size:18px;cursor:pointer;opacity:.6}
 #ax-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:560px;margin:auto;padding:14px 16px;border-radius:14px;background:#14171c;color:#eef;border:1px solid #333;box-shadow:0 10px 40px rgba(0,0,0,.5);font:14px/1.45 system-ui,sans-serif}
 #ax-consent button{margin:8px 8px 0 0;padding:8px 14px;border-radius:10px;border:1px solid #555;background:#222;color:#eef;font-weight:600;cursor:pointer}#ax-consent .ok{background:#f5c518;color:#111;border:0}`;
@@ -26,7 +26,7 @@
   function renderHouse(el) {
     if (!house.length) { el.hidden = true; return; }
     const h = house[Math.floor(Math.random() * house.length)];
-    el.innerHTML = `<div class="ax-card"><div><div class="ax-tag">Sponsored</div><a href="${h.u}" target="_blank" rel="noopener">${h.t}</a><div class="ax-tag">We may earn a commission</div></div><button class="ax-x" aria-label="Hide">×</button></div>`;
+    el.innerHTML = `<div class="ax-card"><div><div class="ax-tag">From Ace Apps</div><a href="${h.u}" target="_blank" rel="noopener">${h.t}</a></div><button class="ax-x" aria-label="Hide">×</button></div>`;
     el.querySelector('.ax-x').onclick = () => { sessionStorage.setItem('ax_closed', '1'); refresh(); };
   }
   let netLoaded = false;

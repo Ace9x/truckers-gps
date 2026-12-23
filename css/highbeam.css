@@ -102,7 +102,7 @@ html[data-theme=light] body #tripBar,html[data-theme=light] body #tLeft,html[dat
 html[data-theme=light] body #tEta{color:#0b7a45}
 #osmCredit{position:absolute;z-index:7;left:auto;right:8px;bottom:calc(78px + var(--safe-b,0px));margin:0;max-width:min(220px,58vw);padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;font:600 11px/1.35 var(--font,system-ui,sans-serif);text-align:right;pointer-events:auto}
 #osmCredit a{color:#fff;text-decoration:underline}
-body.nav #osmCredit,body.st-nav #osmCredit,body.st-arriving #osmCredit{right:96px;bottom:calc(100px + var(--safe-b,0px))}
+body.nav #osmCredit,body.st-nav #osmCredit,body.st-arriving #osmCredit{display:none}
 body.driving #osmCredit{right:8px;bottom:calc(16px + var(--safe-b,0px));left:auto}
 #safetyAck{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 #safetyAck .sa-card{width:min(480px,100%);background:#161c24;color:#f4f7fb;border-radius:18px;padding:18px 16px calc(16px + var(--safe-b,0px));box-shadow:0 -12px 40px #000c}
@@ -110,8 +110,8 @@ body.driving #osmCredit{right:8px;bottom:calc(16px + var(--safe-b,0px));left:aut
 #safetyAck p{margin:0 0 14px;font-size:17px;line-height:1.4}
 #safetyAck button{width:100%}
 .deal{border:1px solid var(--line,#2A2A2D);border-radius:16px;padding:12px 14px;margin:10px 0;background:rgba(255,255,255,.04)}
-.deal .disc{display:block;width:max-content;margin:0 0 8px;padding:3px 8px;border-radius:999px;background:#ff9500;color:#111;font:800 11px/1.2 var(--font,system-ui);letter-spacing:.04em;text-transform:uppercase}
+.deal .disc{display:block;width:max-content;margin:0 0 8px;padding:3px 8px;border-radius:3px;background:#F59E0B;color:#0E1114;font:800 12px/1.3 var(--font,system-ui);letter-spacing:.04em;text-transform:uppercase;opacity:1}
 .deal a{color:#ffb340;font-weight:800}
 .deal p{margin:6px 0 0}
 body.nav #dealsPanel .deal,body.moving #dealsPanel .deal,body.driving #dealsPanel .deal{display:none!important}
-.ax-card .ax-tag{opacity:1;background:#ff9500;color:#111;font-weight:800;padding:2px 6px;border-radius:999px}
+.ax-card .ax-tag{opacity:1;background:#F59E0B;color:#0E1114;font-weight:800;font-size:12px;padding:3px 7px;border-radius:3px}
