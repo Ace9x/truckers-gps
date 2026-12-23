@@ -1,5 +1,13 @@
 [
  {
+  "version": "3.37.0",
+  "date": "2026-12-21",
+  "items": [
+   "RigRoute Dispatch is in the Dispatch tab and in Me. 5% of linehaul only, no forced dispatch, no upfront fees, no lock-in. You approve every load before it is booked.",
+   "The carrier packet checklist and Get Dispatched form stay off the screen while you are driving. GPS stays free and still needs no account."
+  ]
+ },
+ {
   "version": "3.36.0",
   "date": "2026-12-09",
   "items": [
