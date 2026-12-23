@@ -532,7 +532,19 @@ html body #liveDetail:not([hidden]) #hzLive,html body #liveDetail:not([hidden]) 
 #revEntry{display:flex;flex-direction:column;gap:8px;margin:8px 0 12px}#revEntry .big{width:100%;flex:none}
 .feat{display:inline-block;margin-right:6px;padding:3px 7px;border-radius:3px;background:#F59E0B;color:#0E1114;font-size:12px;font-weight:800;letter-spacing:.02em;vertical-align:1px;opacity:1}
 #dispatchAsk{position:fixed;left:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:12;width:min(280px,calc(100vw - 24px));max-height:34vh;overflow:auto;background:#161c24;color:#f4f7fb;border-radius:16px;padding:12px 52px 12px 14px;box-shadow:0 8px 24px #0008}
-#dispatchAsk.hidden,body.nav #dispatchAsk{display:none!important}
+#dispatchAsk.hidden,body.nav #dispatchAsk,body.driving #dispatchAsk,body.st-nav #dispatchAsk,body.st-arriving #dispatchAsk,body.moving #dispatchAsk{display:none!important}
+#dispatchPanel .rrd-pack{border:0;margin:12px 0;padding:0}
+#dispatchPanel .rrd-pack legend{font-weight:800;color:inherit;padding:0}
+#dispatchPanel .rrd-terms{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;padding:0;list-style:none}
+#dispatchPanel .rrd-terms li{border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line)}
+#dispatchPanel .rrd-steps{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+#dispatchPanel .rrd-steps li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start}
+#dispatchPanel .rrd-steps b{display:block}
+#dispatchPanel .rrd-n{width:28px;height:28px;border-radius:14px;background:#ff9500;color:#111;font-weight:800;display:grid;place-items:center}
+#dispatchPanel .rrd-pack .chk{min-height:48px}
+#dispatchPanel .row .btnlike{flex:1;min-width:140px}
+html body button.linkish{display:inline;width:auto;min-height:0;min-width:0;padding:0 2px;border:0;border-radius:0;background:none;box-shadow:none;color:#58a6ff;font:inherit;font-weight:700;text-decoration:underline}
+html body:has(#dispatchPanel:not(.hidden)) #sideBtns{display:none}
 #dispatchAsk p{margin:6px 0 10px;font-size:14px;line-height:1.35}
 #dispatchAsk button{min-height:44px;width:100%}
 html body #toast{pointer-events:auto;display:flex;align-items:center;gap:8px;text-align:left;padding:10px 52px 10px 14px;max-width:min(92vw,420px)}

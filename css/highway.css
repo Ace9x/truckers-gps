@@ -269,7 +269,8 @@ html body .panel .phead h2{
   text-transform:uppercase;
 }
 html body .panel .muted,html body .panel .small{color:var(--hw-muted)}
-html body .panel a,html body #mePanel a,html body .route-safety a,html body .credits a{
+html body .panel a,html body #mePanel a,html body .route-safety a,html body .credits a,
+html body button.linkish,html body #meDispatch,html body #routeDispatch{
   color:#7DFFC3;
   text-decoration:underline;
   text-underline-offset:2px;
@@ -439,7 +440,8 @@ body.day #searchBtn.search-pill{
 html[data-theme=light] body #searchBtn.search-pill #destLabel,
 body.day #searchBtn.search-pill #destLabel{color:#0E1114}
 html[data-theme=light] body .panel,body.day .panel{background:#F8FAFC;color:#0E1114}
-html[data-theme=light] body .panel a,body.day .panel a{color:#005C3E}
+html[data-theme=light] body .panel a,body.day .panel a,
+html[data-theme=light] body button.linkish,body.day button.linkish{color:#005C3E}
 html[data-theme=light] body #banner,body.day #banner{background:#005C3E;color:#F8FAFC}
 html[data-theme=light] body button,body.day button,html[data-theme=light] body .btnlike,body.day .btnlike{
   color:#0E1114;background:#EEF1F4;border-color:#0E1114;

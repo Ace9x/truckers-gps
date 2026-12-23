@@ -1,10 +1,11 @@
-// Get dispatched, Driver Deals, and listing inquiries. RigRoute stays free. Nothing here charges a driver.
+// Driver Deals, listing inquiries, and the door into RigRoute Dispatch. RigRoute stays free. Nothing here charges a driver.
 import { sb } from './cloud.js';
 import { DEAL_CATS, PARTNERS, promosAllowed, withUtm } from './dealslogic.js';
+import { OFFER } from './dispatchlogic.js';
+import { mountDispatch } from './dispatchui.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const OFFER = 'Ace Apps Dispatch: we find loads, negotiate rates and handle paperwork. 5% of linehaul, no contract.';
 const SEEN = 'tn_dispatchSeen';
 
 function openPanel(id) {
@@ -79,25 +80,13 @@ async function sendLead(row, table) {
 function mount() {
   const me = $('#mePanel'); if (!me || $('#openDispatch')) return;
   const head = me.querySelector('.phead');
-  head?.insertAdjacentHTML('afterend', `<div id="revEntry"><button type="button" id="openDispatch" class="big">Get dispatched</button><button type="button" id="openDeals" class="big">Driver Deals</button></div>`);
+  head?.insertAdjacentHTML('afterend', `<div id="revEntry"><button type="button" id="openDispatch" class="big">RigRoute Dispatch</button><button type="button" id="openDeals" class="big">Driver Deals</button></div>`);
+  mountDispatch({ openPanel });
   $('#openDispatch').onclick = () => openPanel('dispatchPanel');
   $('#openDeals').onclick = () => { openPanel('dealsPanel'); renderDeals(); };
   new MutationObserver(() => { if ($('#dealsPanel') && !$('#dealsPanel').classList.contains('hidden')) renderDeals(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  if (!$('#dispatchPanel')) {
-    document.body.insertAdjacentHTML('beforeend', `<section id="dispatchPanel" class="panel hidden"><div class="phead"><h2>Get dispatched</h2><button class="close" type="button">✕</button></div>
-      <p>${esc(OFFER)}</p><p class="small">RigRoute stays free. This is a dispatch service, not a charge for the map.</p>
-      <form id="dispatchForm">
-        <label>Name<input id="dlName" required maxlength="80" autocomplete="name"></label>
-        <label>Phone<input id="dlPhone" required maxlength="40" autocomplete="tel" inputmode="tel"></label>
-        <label>Email<input id="dlEmail" required type="email" maxlength="120" autocomplete="email"></label>
-        <label>MC / DOT number<input id="dlMc" maxlength="40" autocomplete="off"></label>
-        <label>Equipment<select id="dlEq"><option value="dry van">Dry van</option><option value="reefer">Reefer</option><option value="flatbed">Flatbed</option><option value="box truck">Box truck</option><option value="hotshot">Hotshot</option></select></label>
-        <label>Home base<input id="dlBase" maxlength="120" placeholder="City, state"></label>
-        <label>Preferred lanes<input id="dlLanes" maxlength="400" placeholder="Example: NJ to the Southeast"></label>
-        <input id="dlHp" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-        <button class="big" type="submit">Send</button><p id="dlMsg" class="small" role="status"></p>
-      </form></section>
-      <section id="dealsPanel" class="panel hidden"><div class="phead"><h2>Driver Deals</h2><button class="close" type="button">✕</button></div>
+  if (!$('#dealsPanel')) {
+    document.body.insertAdjacentHTML('beforeend', `<section id="dealsPanel" class="panel hidden"><div class="phead"><h2>Driver Deals</h2><button class="close" type="button">✕</button></div>
         <p class="small" id="dealsDisc">We may earn a commission.</p><div id="dealsBody"></div>
         <button type="button" id="listBiz" class="big">List your business</button></section>
       <section id="listPanel" class="panel hidden"><div class="phead"><h2>List your business</h2><button class="close" type="button">✕</button></div>
@@ -113,13 +102,8 @@ function mount() {
           <input id="lsHp" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
           <button class="big" type="submit">Send</button><p id="lsMsg" class="small" role="status"></p>
         </form></section>`);
-    document.querySelectorAll('#dispatchPanel .close, #dealsPanel .close, #listPanel .close').forEach(b => b.onclick = () => document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden')));
+    document.querySelectorAll('#dealsPanel .close, #listPanel .close').forEach(b => b.onclick = () => document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden')));
     $('#listBiz').onclick = () => openPanel('listPanel');
-    $('#dispatchForm').onsubmit = async e => { e.preventDefault(); const msg = $('#dlMsg'); if ($('#dlHp').value) { msg.textContent = "We'll call you."; return; }
-      const row = { name: $('#dlName').value.trim(), phone: $('#dlPhone').value.trim(), email: $('#dlEmail').value.trim(), mc_dot: $('#dlMc').value.trim() || null, equipment: $('#dlEq').value, home_base: $('#dlBase').value.trim() || null, lanes: $('#dlLanes').value.trim() || null };
-      if (row.name.length < 1 || row.phone.length < 7 || !row.email.includes('@')) { msg.textContent = 'Add your name, a phone number, and an email.'; return; }
-      msg.textContent = 'Sending…';
-      try { await sendLead(row, 'rr_dispatch_leads'); $('#dispatchForm').innerHTML = '<p id="dlDone">We\'ll call you.</p>'; } catch (err) { msg.textContent = err.message; } };
     $('#listForm').onsubmit = async e => { e.preventDefault(); const msg = $('#lsMsg'); if ($('#lsHp').value) { msg.textContent = 'Thanks. We got it.'; return; }
       const row = { name: $('#lsName').value.trim(), business: $('#lsBiz').value.trim(), phone: $('#lsPhone').value.trim() || null, email: $('#lsEmail').value.trim(), kind: $('#lsKind').value.trim() || null, city: $('#lsCity').value.trim() || null, note: $('#lsNote').value.trim() || null };
       if (row.name.length < 1 || row.business.length < 1 || !row.email.includes('@')) { msg.textContent = 'Add your name, the business, and an email.'; return; }
