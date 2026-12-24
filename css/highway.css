@@ -352,8 +352,17 @@ html body #splash .splashBar i{background:var(--hw-emerald)}
   border-radius:3px;
   padding:3px 7px;
 }
-.deal{border-radius:6px;border:2px solid var(--hw-line);background:var(--hw-raise)}
-.deal a{color:#7DFFC3}
+.deal{border-radius:6px;border:2px solid var(--hw-line);background:var(--hw-raise);color:var(--hw-white)}
+.deal a,
+html body .panel .deal a,
+html[data-theme=light] body .panel .deal a,
+body.day .panel .deal a{color:#7DFFC3}
+html body #dealsPanel .deal p,
+html body #dealsPanel .deal .small,
+html[data-theme=light] body #dealsPanel .deal p,
+html[data-theme=light] body #dealsPanel .deal .small,
+body.day #dealsPanel .deal p,
+body.day #dealsPanel .deal .small{color:var(--hw-muted)!important}
 
 /* P0: keep OSM credit off the speed-limit sign. During guidance, collapse to MapLibre's ⓘ. */
 #osmCredit{
