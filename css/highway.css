@@ -644,3 +644,20 @@ body.contrast #goBtn{
     height:48px!important;
   }
 }
+/* Taller phones: grow the half sheet enough that the second route option clears the pin. */
+@media (max-width:767px) and (min-height:801px){
+  html body #routePanel.snap-half:has(#goBtn:not(:disabled)){max-height:calc(46vh + 128px)!important}
+  html body:has(#goBtn:not(:disabled)):has(#routePanel.snap-half:not(.hidden)) #sideBtns{
+    gap:4px;
+  }
+  html body:has(#goBtn:not(:disabled)):has(#routePanel.snap-half:not(.hidden)) #sideBtns button{
+    min-height:48px!important;
+    min-width:48px;
+    height:48px;
+    width:48px;
+  }
+  html body:has(#goBtn:not(:disabled)):has(#routePanel.snap-half:not(.hidden)) #sideBtns #reportBtn{
+    width:56px!important;
+    height:48px!important;
+  }
+}
