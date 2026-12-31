@@ -517,16 +517,14 @@ html body #routePanel .d2-handle{
   height:44px;
 }
 
-/* P2.2: Edit / truck icon / Add stop meet 4.5:1 on charcoal plates */
-html body #rpTruck .muted,
-html body #rpTruck svg,
+/* P2.2: Edit / truck icon / Add stop meet 4.5:1.
+   #rpTruck stays a dark plate in day mode, so Edit and the truck icon stay #3DDC97.
+   #stopToggle sits on the day sheet, so it uses #005C3E there. */
+html body #routePanel #rpTruck .muted,
+html body #routePanel #rpTruck svg,
 html body #stopToggle{color:#3DDC97!important}
-html[data-theme=light] body #rpTruck .muted,
-body.day #rpTruck .muted,
-html[data-theme=light] body #rpTruck svg,
-body.day #rpTruck svg,
-html[data-theme=light] body #stopToggle,
-body.day #stopToggle{color:#005C3E!important}
+html[data-theme=light] body #routePanel #stopToggle,
+body.day #routePanel #stopToggle{color:#005C3E!important}
 
 /* P2.3: show the full truck summary instead of an ellipsis */
 html body #rpTruck{white-space:normal;height:auto;overflow:visible}
@@ -660,4 +658,216 @@ body.contrast #goBtn{
     width:56px!important;
     height:48px!important;
   }
+}
+
+/* Sweep fixes: contrast, 44px sheet targets, 1px panel overflow. */
+html body .panel{overflow-x:hidden}
+html body .gl,
+html body button.gl{
+  color:#3DDC97!important;
+  border-color:#3DDC97!important;
+}
+html body #demoBtn.textlink,
+html body #eldOk.textlink,
+html body #shareEta{
+  color:#3DDC97!important;
+}
+html[data-theme=light] body .gl,
+body.day .gl,
+html[data-theme=light] body button.gl,
+body.day button.gl{
+  color:#3DDC97!important;
+  border-color:#005C3E!important;
+  background:#1C2329!important;
+}
+html[data-theme=light] body #demoBtn.textlink,
+body.day #demoBtn.textlink,
+html[data-theme=light] body #eldOk.textlink,
+body.day #eldOk.textlink,
+html[data-theme=light] body #shareEta,
+body.day #shareEta,
+html[data-theme=light] body #meDispatch,
+body.day #meDispatch,
+html[data-theme=light] body #routeDispatch,
+body.day #routeDispatch{
+  color:#005C3E!important;
+}
+html[data-theme=light] body #speedBox .unit,
+body.day #speedBox .unit{color:#2C353D}
+html[data-theme=light] body #alts .alt.sel,
+body.day #alts .alt.sel,
+html[data-theme=light] body #alts .alt.sel b,
+body.day #alts .alt.sel b,
+html[data-theme=light] body #alts .alt.sel .rc-via,
+body.day #alts .alt.sel .rc-via,
+html[data-theme=light] body #alts .alt.sel .rc-chip,
+body.day #alts .alt.sel .rc-chip{
+  color:#F8FAFC!important;
+}
+html[data-theme=light] body #alts .alt.sel .rc-chip,
+body.day #alts .alt.sel .rc-chip{
+  background:#0E1114;
+}
+html[data-theme=light] body .rc-chip.warn,
+body.day .rc-chip.warn{
+  color:#0E1114!important;
+  background:#F59E0B;
+}
+html[data-theme=light] body #driverType .small-btn.on,
+body.day #driverType .small-btn.on,
+html[data-theme=light] body #poiFilter .small-btn.on,
+body.day #poiFilter .small-btn.on{
+  color:#F8FAFC!important;
+}
+html[data-theme=light] body .badges span.locked,
+body.day .badges span.locked{
+  color:#2C353D;
+  background:#EEF1F4;
+  border-color:#0E1114;
+}
+html[data-theme=light] body .pv-tag.sync,
+body.day .pv-tag.sync{
+  color:#0E1114;
+  background:#D7F5EA;
+}
+html body .small-btn.on,
+html body #poiFilter .small-btn.on,
+html body #driverType .small-btn.on{
+  color:#F8FAFC!important;
+}
+html[data-theme=light] body #dangerList .warn,
+body.day #dangerList .warn,
+html[data-theme=light] body #routePanel .warn,
+body.day #routePanel .warn,
+html[data-theme=light] body .rc-chip.warn,
+body.day .rc-chip.warn{
+  color:#0E1114!important;
+}
+body.dim #poiFilter .small-btn.on,
+body.dim #driverType .small-btn.on,
+body.contrast #poiFilter .small-btn.on,
+body.contrast #driverType .small-btn.on{
+  color:#0E1114!important;
+}
+body.contrast #mePanel .badges > span:not(.locked) .pi-t,
+body.contrast #mePanel button.on,
+body.contrast #mePanel button.on .pi-t{
+  color:#0E1114!important;
+}
+body.contrast #mePanel .badges > span.locked,
+body.contrast #mePanel .badges > span.locked .pi-t{
+  color:#F8FAFC!important;
+}
+html body #routeOpts .ropt b,
+html body #routeOpts .ropt span,
+html body .rc-chip.warn{
+  white-space:normal;
+}
+html body #mePanel input:not([type=checkbox]):not([type=range]),
+html body #mePanel select,
+html body #mePanel textarea{
+  max-width:100%;
+  box-sizing:border-box;
+}
+html body #meCreds,
+html body #mePanel .cred{
+  max-width:100%;
+  min-width:0;
+  flex-wrap:wrap;
+}
+html body #mePanel .cred input{
+  min-width:0;
+  max-width:100%;
+  width:auto;
+  flex:1 1 9rem;
+}
+html body #osmCredit a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  min-width:44px;
+  padding:0 4px;
+}
+html body #speedBox{bottom:calc(188px + var(--safe-b,0px))}
+html body #limitSign{bottom:calc(188px + var(--safe-b,0px))}
+html[data-theme=light] body #mePanel a,
+body.day #mePanel a,
+html[data-theme=light] body #pvDelete,
+body.day #pvDelete{
+  color:#005C3E!important;
+}
+html[data-theme=light] body #pvDelete,
+body.day #pvDelete{
+  color:#9B1C1C!important;
+}
+html[data-theme=light] body .pv-tag.local,
+body.day .pv-tag.local{
+  color:#0E1114;
+  background:#D7F5EA;
+}
+html[data-theme=light] body .pv-tag.opt,
+body.day .pv-tag.opt{
+  color:#0E1114;
+  background:#FDE68A;
+}
+html body #alts .alt,
+html body #alts .alt>b,
+html body #alts .alt .rc-via{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+}
+html body #alts .why{
+  flex-wrap:wrap;
+  white-space:normal;
+}
+html body #plannerPanel .pl-chk input,
+html body .panel .chk input,
+html body .panel input[type=checkbox]{
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+}
+html body .maplibregl-ctrl-attrib-button{
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+}
+html body .maplibregl-ctrl-attrib a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+html body #mePanel{
+  overflow-x:hidden;
+}
+html body #mePanel *{
+  max-width:100%;
+}
+html body #meDispatch,
+html body #routeDispatch{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+html body .deal a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+html body .panel input[type=checkbox],
+html body #plLF,
+html body #plLL,
+html body #plRTS{
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+}
+html body .truck-marker{
+  min-width:44px;
+  min-height:44px;
 }
